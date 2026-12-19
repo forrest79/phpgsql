@@ -48,6 +48,38 @@ final class FluentQueryTest extends Tests\TestCase
 	}
 
 
+	public function testSelectWindow(): void
+	{
+		$query = $this->query()
+			->select(['depname', 'salary', 'sum' => 'sum(salary) OVER w', 'avg' => 'avg(salary) OVER w2'])
+			->from('empsalary')
+			->where('salary > ?', 1000)
+			->groupBy('depname', 'salary')
+			->having('count(*) > ?', 1)
+			->window('w', 'PARTITION BY depname')
+			->window('w2', Db\Sql\Expression::create('w ORDER BY salary DESC ROWS BETWEEN ? PRECEDING AND CURRENT ROW', 2))
+			->orderBy('depname')
+			->limit(10)
+			->toDbQuery();
+
+		Tester\Assert::same('SELECT depname, salary, sum(salary) OVER w AS "sum", avg(salary) OVER w2 AS "avg" FROM empsalary WHERE salary > $1 GROUP BY depname, salary HAVING count(*) > $2 WINDOW w AS (PARTITION BY depname), w2 AS (w ORDER BY salary DESC ROWS BETWEEN $3 PRECEDING AND CURRENT ROW) ORDER BY depname LIMIT $4', $query->sql);
+		Tester\Assert::same([1000, 1, 2, 10], $query->params);
+	}
+
+
+	public function testSelectWindowReplace(): void
+	{
+		$query = $this->query()
+			->select(['sum(salary) OVER w'])
+			->from('empsalary')
+			->window('w', 'PARTITION BY depname')
+			->window('w', 'ORDER BY salary')
+			->toDbQuery();
+
+		Tester\Assert::same('SELECT sum(salary) OVER w FROM empsalary WINDOW w AS (ORDER BY salary)', $query->sql);
+	}
+
+
 	public function testSelectCombineDistinctAndDistinctOn(): void
 	{
 		Tester\Assert::exception(function (): void {
@@ -1848,6 +1880,7 @@ final class FluentQueryTest extends Tests\TestCase
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_WHERE));
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_GROUPBY));
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_HAVING));
+		Tester\Assert::false($query->has(Fluent\Query::PARAM_WINDOW));
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_ORDERBY));
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_LIMIT));
 		Tester\Assert::false($query->has(Fluent\Query::PARAM_OFFSET));
@@ -1868,6 +1901,7 @@ final class FluentQueryTest extends Tests\TestCase
 			->where('t.text', null)
 			->groupBy('t.column')
 			->having('COUNT(*) > 1')
+			->window('w', 'PARTITION BY t.column')
 			->orderBy('t.column')
 			->limit(10)
 			->offset(20)
@@ -1884,6 +1918,7 @@ final class FluentQueryTest extends Tests\TestCase
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_WHERE));
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_GROUPBY));
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_HAVING));
+		Tester\Assert::true($query->has(Fluent\Query::PARAM_WINDOW));
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_ORDERBY));
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_LIMIT));
 		Tester\Assert::true($query->has(Fluent\Query::PARAM_OFFSET));

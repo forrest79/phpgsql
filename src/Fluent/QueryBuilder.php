@@ -16,6 +16,7 @@ use Forrest79\PhPgSql\Db;
  *   where: Condition|null,
  *   groupBy: list<string>,
  *   having: Condition|null,
+ *   window: array<string, string|Db\Sql>,
  *   orderBy: list<string|Db\Sql>,
  *   limit: int|null,
  *   offset: int|null,
@@ -103,6 +104,7 @@ class QueryBuilder
 			$this->getWhere($queryParams, $params) .
 			$this->getGroupBy($queryParams) .
 			$this->getHaving($queryParams, $params) .
+			$this->getWindow($queryParams, $params) .
 			$this->getOrderBy($queryParams, $params) .
 			$this->getLimit($queryParams, $params) .
 			$this->getOffset($queryParams, $params);
@@ -625,6 +627,32 @@ class QueryBuilder
 		}
 
 		return ' HAVING ' . $this->processCondition($having, $params);
+	}
+
+
+	/**
+	 * @param array<string, mixed> $queryParams
+	 * @param list<mixed> $params
+	 * @phpstan-param QueryParams $queryParams
+	 */
+	private function getWindow(array $queryParams, array &$params): string
+	{
+		$windows = $queryParams[Query::PARAM_WINDOW];
+		if ($windows === []) {
+			return '';
+		}
+
+		$definitions = [];
+		foreach ($windows as $alias => $definition) {
+			if ($definition instanceof Db\Sql) {
+				$params[] = $definition;
+				$definition = '?';
+			}
+
+			$definitions[] = $alias . ' AS (' . $definition . ')';
+		}
+
+		return ' WINDOW ' . \implode(', ', $definitions);
 	}
 
 

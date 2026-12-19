@@ -93,6 +93,12 @@ parameters:
 			path: src/Fluent/Query.php
 
 		-
+			rawMessage: Overwriting variable $definition while changing its type from Forrest79\PhPgSql\Db\Sql to string
+			identifier: shipmonk.variableTypeOverwritten
+			count: 1
+			path: src/Fluent/QueryBuilder.php
+
+		-
 			rawMessage: Overwriting variable $query while changing its type from Forrest79\PhPgSql\Db\Sql to string
 			identifier: shipmonk.variableTypeOverwritten
 			count: 2

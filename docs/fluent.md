@@ -103,6 +103,9 @@ Every query is `SELECT` at first, until you call `->insert(...)`, `->update(...)
 - `groupBy(string ...$columns)` - generates `GROUP BY` statement, one or more `string` parameters must be provided.
 
 
+- `window(string $name, string|Db\Sql $definition)` - generates `WINDOW name AS (definition)` statement, can be called repeatedly to define more windows (later definition can reference earlier ones, using the same `$name` again replaces the definition). Definition can be simple `string` or `Db\Sql` (with parameters).
+
+
 - `orderBy(...$columns): Query` - generates `ORDER BY` statement, one or more parameters must be provided. Parameter can be simple `string`, another `Query` or `Db\Sql`.
 
 

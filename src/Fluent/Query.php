@@ -26,6 +26,7 @@ class Query implements Db\Sql
 	public const string PARAM_WHERE = 'where';
 	public const string PARAM_GROUPBY = 'groupBy';
 	public const string PARAM_HAVING = 'having';
+	public const string PARAM_WINDOW = 'window';
 	public const string PARAM_ORDERBY = 'orderBy';
 	public const string PARAM_LIMIT = 'limit';
 	public const string PARAM_OFFSET = 'offset';
@@ -89,6 +90,7 @@ class Query implements Db\Sql
 		self::PARAM_WHERE => null,
 		self::PARAM_GROUPBY => [],
 		self::PARAM_HAVING => null,
+		self::PARAM_WINDOW => [],
 		self::PARAM_ORDERBY => [],
 		self::PARAM_LIMIT => null,
 		self::PARAM_OFFSET => null,
@@ -523,6 +525,19 @@ class Query implements Db\Sql
 		}
 
 		throw new Exceptions\ShouldNotHappenException('Invalid argument: ' . $param);
+	}
+
+
+	/**
+	 * @throws Exceptions\QueryException
+	 */
+	public function window(string $alias, string|Db\Sql $definition): static
+	{
+		$this->resetQuery();
+
+		$this->params[self::PARAM_WINDOW][$alias] = $definition;
+
+		return $this;
 	}
 
 
