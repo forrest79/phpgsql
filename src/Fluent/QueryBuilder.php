@@ -29,7 +29,7 @@ use Forrest79\PhPgSql\Db;
  *   merge: list<array{0: string, 1: string|Db\Sql, 2: Condition|null}>,
  *   with: array{queries: array<string, string|Db\Sql>, queries-suffix: array<string, string>, queries-materialized: array<string, bool>, recursive: bool},
  *   prefix: list<array<mixed>>,
- *   suffix: list<array<mixed>>
+ *   suffix: list<array<mixed>>,
  * }
  */
 class QueryBuilder

@@ -155,6 +155,12 @@ parameters:
 			path: benchmarks/BasicPhpBenchmark.php
 
 		-
+			rawMessage: 'Call to function hrtime() on a separate line has no effect.'
+			identifier: function.resultUnused
+			count: 1
+			path: benchmarks/BasicPhpBenchmark.php
+
+		-
 			rawMessage: 'Call to new Forrest79\PhPgSql\Db\Sql\Literal() on a separate line has no effect.'
 			identifier: new.resultUnused
 			count: 1
@@ -551,7 +557,7 @@ parameters:
 			path: tests/Unit/FluentQueryTest.php
 
 		-
-			rawMessage: 'Parameter #2 $queryParams of method Forrest79\PhPgSql\Fluent\QueryBuilder::createSqlDefinition() expects array{select: array<int|string, BackedEnum|Forrest79\PhPgSql\Db\Sql|int|string>, distinct: bool, distinctOn: list<Forrest79\PhPgSql\Db\Sql|string>, tables: array<string, array{string, string}>, table-types: array{main: string|null, from: list<string>, joins: list<string>, using: string|null}, on-conditions: array<string, Forrest79\PhPgSql\Fluent\Condition>, lateral-tables: array<string, string>, where: Forrest79\PhPgSql\Fluent\Condition|null, ...}, array{with: array{queries: array{}}} given.'
+			rawMessage: 'Parameter #2 $queryParams of method Forrest79\PhPgSql\Fluent\QueryBuilder::createSqlDefinition() expects array{select: array<int|string, BackedEnum|Forrest79\PhPgSql\Db\Sql|int|string>, distinct: bool, distinctOn: list<Forrest79\PhPgSql\Db\Sql|string>, tables: array<string, array{0: string, 1: string}>, table-types: array{main: string|null, from: list<string>, joins: list<string>, using: string|null}, on-conditions: array<string, Forrest79\PhPgSql\Fluent\Condition>, lateral-tables: array<string, string>, where: Forrest79\PhPgSql\Fluent\Condition|null, ...}, array{with: array{queries: array{}}} given.'
 			identifier: argument.type
 			count: 1
 			path: tests/Unit/FluentQueryTest.php
@@ -575,7 +581,7 @@ parameters:
 			path: tests/Unit/ParseDataTypeTest.php
 
 		-
-			rawMessage: 'AnonymousClass9e2a62bb2c94f025d33938f045f89554::__construct() does not call parent constructor from Forrest79\PhPgSql\Db\PreparedStatementHelper.'
+			rawMessage: 'Forrest79\PhPgSql\Db\PreparedStatementHelper@anonymous/tests/Unit/QueryTest.php:172::__construct() does not call parent constructor from Forrest79\PhPgSql\Db\PreparedStatementHelper.'
 			identifier: constructor.missingParentCall
 			count: 1
 			path: tests/Unit/QueryTest.php
@@ -595,7 +601,7 @@ parameters:
 			path: src/Fluent/Query.php
 
 		-
-			rawMessage: 'Offset ''prefix''|''suffix'' on array{select: array<int|string, BackedEnum|Forrest79\PhPgSql\Db\Sql|int|string>, distinct: bool, distinctOn: list<Forrest79\PhPgSql\Db\Sql|string>, tables: array<string, array{string, string}>, table-types: array{main: string|null, from: list<string>, joins: list<string>, using: string|null}, on-conditions: array<string, Forrest79\PhPgSql\Fluent\Condition>, lateral-tables: array<string, string>, where: Forrest79\PhPgSql\Fluent\Condition|null, ...} on left side of ?? always exists and is not nullable.'
+			rawMessage: 'Offset ''prefix''|''suffix'' on array{select: array<int|string, BackedEnum|Forrest79\PhPgSql\Db\Sql|int|string>, distinct: bool, distinctOn: list<Forrest79\PhPgSql\Db\Sql|string>, tables: array<string, array{0: string, 1: string}>, table-types: array{main: string|null, from: list<string>, joins: list<string>, using: string|null}, on-conditions: array<string, Forrest79\PhPgSql\Fluent\Condition>, lateral-tables: array<string, string>, where: Forrest79\PhPgSql\Fluent\Condition|null, ...} on left side of ?? always exists and is not nullable.'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: src/Fluent/QueryBuilder.php
@@ -641,7 +647,7 @@ parameters:
 		# === PHPStan imperfection ===
 
 		-
-			message: "#^Property Forrest79\\\\PhPgSql\\\\Fluent\\\\Query::\\$params \\(array\\{select: array\\<int\\|string, BackedEnum\\|Forrest79\\\\PhPgSql\\\\Db\\\\Sql\\|int\\|string\\>, distinct: bool, distinctOn: list\\<Forrest79\\\\PhPgSql\\\\Db\\\\Sql\\|string\\>, tables: array\\<string, array\\{string, string\\}\\>, table\\-types: array\\{main: string\\|null, from: list\\<string\\>, joins: list\\<string\\>, using: string\\|null\\}, on\\-conditions: array\\<string, Forrest79\\\\PhPgSql\\\\Fluent\\\\Condition\\>, lateral\\-tables: array\\<string, string\\>, where: Forrest79\\\\PhPgSql\\\\Fluent\\\\Condition\\|null, \\.\\.\\.\\}\\) does not accept .+\\.$#"
+			message: "#^Property Forrest79\\\\PhPgSql\\\\Fluent\\\\Query::\\$params \\(array\\{select: array\\<int\\|string, BackedEnum\\|Forrest79\\\\PhPgSql\\\\Db\\\\Sql\\|int\\|string\\>, distinct: bool, distinctOn: list\\<Forrest79\\\\PhPgSql\\\\Db\\\\Sql\\|string\\>, tables: array\\<string, array\\{0: string, 1: string\\}\\>, table\\-types: array\\{main: string\\|null, from: list\\<string\\>, joins: list\\<string\\>, using: string\\|null\\}, on\\-conditions: array\\<string, Forrest79\\\\PhPgSql\\\\Fluent\\\\Condition\\>, lateral\\-tables: array\\<string, string\\>, where: Forrest79\\\\PhPgSql\\\\Fluent\\\\Condition\\|null, \\.\\.\\.\\}\\) does not accept .+\\.$#"
 			identifier: assign.propertyType
 			path: src/Fluent/Query.php
 			count: 7
