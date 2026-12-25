@@ -410,8 +410,8 @@ class Query implements Db\Sql
 	{
 		if ($ifCondition) {
 			foreach ($params as $i => $param) {
-				if (is_callable($param)) {
-					$params[$i] = call_user_func($param);
+				if ($param instanceof \Closure) {
+					$params[$i] = $param();
 				}
 			}
 

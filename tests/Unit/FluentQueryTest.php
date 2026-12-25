@@ -282,7 +282,7 @@ final class FluentQueryTest extends Tests\TestCase
 	}
 
 
-	public function testWhereIfCallable(): void
+	public function testWhereIfClosure(): void
 	{
 		$queryWithTrueIfCondition = $this->query()
 			->select(['x.column'])
@@ -295,6 +295,19 @@ final class FluentQueryTest extends Tests\TestCase
 
 		Tester\Assert::same('SELECT x.column FROM table AS t WHERE x.column = $1', $queryWithTrueIfCondition->sql);
 		Tester\Assert::same([2], $queryWithTrueIfCondition->params);
+	}
+
+
+	public function testWhereIfStringWithFunctionNameIsNotCalled(): void
+	{
+		$query = $this->query()
+			->select(['x.column'])
+			->from('table', 't')
+			->whereIf(true, 'x.column', 'time')
+			->toDbQuery();
+
+		Tester\Assert::same('SELECT x.column FROM table AS t WHERE x.column = $1', $query->sql);
+		Tester\Assert::same(['time'], $query->params);
 	}
 
 
